@@ -118,7 +118,6 @@ option(LLAMA_TESTS_INSTALL "llama: install tests" ON)
 # 3rd party libs
 option(LLAMA_OPENSSL    "llama: use openssl to support HTTPS" ON)
 option(LLAMA_LLGUIDANCE "llama-common: include LLGuidance library for structured output in common utils" OFF)
-option(LLAMA_RKNPU2     "llama: use Rockchip NPU" OFF)
 
 
 # Required for relocatable CMake package
@@ -173,9 +172,6 @@ llama_option_depr(WARNING     LLAMA_CURL)
 include("cmake/license.cmake")
 license_add_file("llama.cpp" "LICENSE")
 
-if (LLAMA_RKNPU2)
-    set(GGML_RKNPU2 ON)
-endif()
 
 if (NOT MSVC)
     if (LLAMA_SANITIZE_THREAD)
